@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: payment-demo
+
+  profiles:
+    active: local
+
+
+  # ????? API ?? ?? ?? import
+  config:
+    import: optional:classpath:client-api-config.yml
+
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+
+  security:
+    user:
+      name: demo
+      password: demo123
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 12345678
+    url: jdbc:mysql://localhost:3306/test-payment
+
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# PortOne Configuration
+portone:
+  api:
+    base-url: https://api.portone.io
+    secret: ${PORTONE_API_SECRET:aX2anYtrxOjdOG0FoZO2u4UflNMJL948Sz3Re36wqwSxCErK0KoXGYYDqutzGDu2qtSuerzc8o4bXgra}
+    webhook-secret: ${WEBHOOK_API_SECRET:whsec_nbowMsWEVTppMTXi/Cv2qfU5N+wrvxTWEAeKOLvdfZ4=}
+  store:
+    id: ${PORTONE_STORE_ID:store-ca2badb9-1d99-48b8-b139-b01ac8675a0b}
+  channel:
+    kg-inicis: ${PORTONE_CHANNEL_KG:channel-key-da0730c9-ed48-4f3f-8620-f7f360678873}
+    toss: ${PORTONE_CHANNEL_TOSS:your-toss-channel-key}
+
+# JWT Configuration
+jwt:
+  secret: c3BhcnRhIG5iY2FtIHRlYW01IGZseWluZyBwYXltZW50IHNlcnZpY2UgcHJvamVjdA==
+
+# UI Branding Configuration
+app:
+  ui:
+    branding:
+      app-name: CommerceHub
+      tagline: ?? ??? ???
+      logo-text: ? CommerceHub
+
+logging:
+  level:
+    com.bootcamp.paymentdemo: DEBUG
+    org.springframework.security: INFO
